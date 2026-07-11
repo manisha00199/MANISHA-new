@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Feedback | Student Feedback System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm form-card">
+            <div class="card-body p-4 p-md-5">
+                <h3 class="fw-bold mb-4">
+                    <i class="bi bi-chat-{{ 'square-dots' if action == 'Add' else 'square-text' }} me-2"></i>{{ action }} Feedback
+                </h3>
+
+                {% if not students %}
+                    <div class="alert alert-warning">You must add at least one student before submitting feedback.</div>
+                {% elif not courses %}
+                    <div class="alert alert-warning">You must add at least one course before submitting feedback.</div>
+                {% endif %}
+
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Student <span class="text-danger">*</span></label>
+                        <select name="student_id" class="form-select" required {{ 'disabled' if not students }}>
+                            <option value="" disabled {{ 'selected' if not feedback }}>Select student</option>
+                            {% for s in students %}
+                            <option value="{{ s.student_id }}"
+                                {{ 'selected' if feedback and (feedback.student_id|string) == (s.student_id|string) }}>
+                                {{ s.name }} ({{ s.email }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Course <span class="text-danger">*</span></label>
+                        <select name="course_id" class="form-select" required {{ 'disabled' if not courses }}>
+                            <option value="" disabled {{ 'selected' if not feedback }}>Select course</option>
+                            {% for c in courses %}
+                            <option value="{{ c.course_id }}"
+                                {{ 'selected' if feedback and (feedback.course_id|string) == (c.course_id|string) }}>
+                                {{ c.course_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Feedback <span class="text-danger">*</span></label>
+                        <textarea name="feedback_text" rows="4" class="form-control" required
+                                  placeholder="Share thoughts about the course...">{{ feedback.feedback_text if feedback else '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="{{ url_for('feedback_list') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4" {{ 'disabled' if not students or not courses }}>
+                            <i class="bi bi-check-circle me-1"></i>Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

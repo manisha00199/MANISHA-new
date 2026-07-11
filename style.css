@@ -1,0 +1,135 @@
+/* ==========================================================
+   Student Feedback System - Custom Styling
+   ========================================================== */
+
+:root {
+    --brand-1: #4f46e5;
+    --brand-2: #7c3aed;
+    --brand-3: #06b6d4;
+    --surface: #f7f8fc;
+}
+
+body {
+    background: var(--surface);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1f2430;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.25);
+}
+
+.app-navbar .nav-link {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.app-navbar .nav-link:hover {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* ---------- Page fade-in ---------- */
+.fade-in {
+    animation: fadeInUp 0.45s ease both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Dashboard cards ---------- */
+.dashboard-card {
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(79, 70, 229, 0.15) !important;
+}
+
+.dashboard-icon {
+    font-size: 2.75rem;
+}
+
+/* ---------- Cards / tables / forms ---------- */
+.card {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #eef0fb;
+}
+
+.table thead th {
+    font-weight: 600;
+    color: #444b66;
+    border-bottom: none;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f2fb;
+}
+
+.feedback-text-cell {
+    max-width: 320px;
+    white-space: normal;
+}
+
+.badge-gender {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    font-weight: 500;
+}
+
+.form-card {
+    border-radius: 18px;
+    animation: fadeInUp 0.4s ease both;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-1);
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.2);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+}
+
+.btn-outline-secondary,
+.btn-outline-danger {
+    transition: transform 0.15s ease;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-danger:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    color: #8890a6;
+}
